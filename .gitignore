@@ -2,3 +2,6 @@
 bin/
 obj/
 .mono/
+*.log
+*.csproj.old
+export_presets.cfg
