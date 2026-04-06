@@ -1,0 +1,596 @@
+[gd_scene load_steps=26 format=3 uid="uid://ca0h3g8n2v0py"]
+
+[ext_resource type="Script" path="res://scripts/BallController.cs" id="1_j7y8o"]
+[ext_resource type="Script" path="res://scripts/FollowCameraController.cs" id="2_1p3wf"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(20, 0.5, 20)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+radius = 0.5
+height = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 0.5
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1"]
+bounce = 0.92
+friction = 0.15
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_1"]
+sky_top_color = Color(0.34, 0.55, 0.92, 1)
+sky_horizon_color = Color(0.91, 0.95, 1, 1)
+ground_bottom_color = Color(0.27, 0.26, 0.33, 1)
+ground_horizon_color = Color(0.61, 0.59, 0.63, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("SkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.7
+tonemap_mode = 2
+glow_enabled = true
+glow_bloom = 0.08
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(20, 3, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(20, 3, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.4, 3, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(0.4, 3, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Floor"]
+albedo_color = Color(0.31, 0.34, 0.39, 1)
+metallic = 0.15
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Wall"]
+albedo_color = Color(0.72, 0.78, 0.88, 1)
+metallic = 0.05
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_BallSilver"]
+albedo_color = Color(0.86, 0.89, 0.95, 1)
+metallic = 1.0
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_BallGold"]
+albedo_color = Color(0.92, 0.78, 0.34, 1)
+metallic = 1.0
+roughness = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_BallRose"]
+albedo_color = Color(0.83, 0.57, 0.71, 1)
+metallic = 0.92
+roughness = 0.16
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.6, 1.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_AimGuide"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(0.6, 1.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(6, 1, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Target"]
+albedo_color = Color(0.88, 0.28, 0.24, 1)
+metallic = 0.3
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_TargetLavender"]
+albedo_color = Color(0.76, 0.62, 0.92, 1)
+metallic = 0.22
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_TargetMint"]
+albedo_color = Color(0.63, 0.88, 0.74, 1)
+metallic = 0.22
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_TargetButter"]
+albedo_color = Color(0.96, 0.87, 0.53, 1)
+metallic = 0.2
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ScoreZone"]
+albedo_color = Color(0.18, 0.82, 0.42, 0.3)
+transparency = 1
+metallic = 0.15
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_AimGuide"]
+albedo_color = Color(1, 0.83, 0.38, 0.92)
+transparency = 1
+shading_mode = 0
+emission_enabled = true
+emission = Color(1, 0.74, 0.22, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_TitlePanel"]
+bg_color = Color(0.16, 0.08, 0.12, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.85, 0.52, 0.95)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 10
+
+[sub_resource type="Gradient" id="Gradient_Backdrop"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.98, 0.76, 0.48, 0.9, 0.97, 0.62, 0.72, 0.8, 0.64, 0.78, 0.96, 0.72)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_Backdrop"]
+gradient = SubResource("Gradient_Backdrop")
+fill = 1
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -35, 0)
+light_energy = 1.8
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 5.5, 12)
+rotation_degrees = Vector3(-18, 0, 0)
+current = true
+
+[node name="SideCamera3D" type="Camera3D" parent="."]
+position = Vector3(10, 4.5, 0)
+rotation_degrees = Vector3(-12, 90, 0)
+
+[node name="FollowCamera3D" type="Camera3D" parent="."]
+script = ExtResource("2_1p3wf")
+position = Vector3(0, 4, 8)
+rotation_degrees = Vector3(-12, 0, 0)
+current = false
+
+[node name="RoundTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ScoreSoundPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="StartSoundPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="WinSoundPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="LoseSoundPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.25, 0)
+physics_material_override = SubResource("PhysicsMaterial_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("PlaneMesh_1")
+material_override = SubResource("StandardMaterial3D_Floor")
+
+[node name="FloorTitle" type="Label3D" parent="."]
+position = Vector3(0, 0.03, 3.1)
+rotation_degrees = Vector3(-90, 0, -24)
+modulate = Color(1, 0.9, 0.66, 1)
+pixel_size = 0.015
+outline_modulate = Color(0.16, 0.08, 0.12, 1)
+text = "Anne's Stress Relief"
+font_size = 102
+outline_size = 14
+horizontal_alignment = 1
+
+[node name="NorthWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.25, -10)
+physics_material_override = SubResource("PhysicsMaterial_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NorthWall"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NorthWall"]
+mesh = SubResource("BoxMesh_1")
+material_override = SubResource("StandardMaterial3D_Wall")
+
+[node name="SouthWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.25, 10)
+physics_material_override = SubResource("PhysicsMaterial_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SouthWall"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SouthWall"]
+mesh = SubResource("BoxMesh_1")
+material_override = SubResource("StandardMaterial3D_Wall")
+
+[node name="EastWall" type="StaticBody3D" parent="."]
+position = Vector3(10, 1.25, 0)
+physics_material_override = SubResource("PhysicsMaterial_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EastWall"]
+shape = SubResource("BoxShape3D_3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EastWall"]
+mesh = SubResource("BoxMesh_2")
+material_override = SubResource("StandardMaterial3D_Wall")
+
+[node name="WestWall" type="StaticBody3D" parent="."]
+position = Vector3(-10, 1.25, 0)
+physics_material_override = SubResource("PhysicsMaterial_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WestWall"]
+shape = SubResource("BoxShape3D_3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WestWall"]
+mesh = SubResource("BoxMesh_2")
+material_override = SubResource("StandardMaterial3D_Wall")
+
+[node name="ScoreZone" type="Area3D" parent="."]
+position = Vector3(0, 0.5, -6.5)
+monitoring = true
+monitorable = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScoreZone"]
+shape = SubResource("BoxShape3D_5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ScoreZone"]
+mesh = SubResource("BoxMesh_3")
+scale = Vector3(10, 0.2, 10)
+material_override = SubResource("StandardMaterial3D_ScoreZone")
+
+[node name="Targets" type="Node3D" parent="."]
+
+[node name="TargetOne" type="RigidBody3D" parent="Targets"]
+position = Vector3(-1.2, 0.8, 5.5)
+physics_material_override = SubResource("PhysicsMaterial_1")
+freeze = true
+metadata/start_position = Vector3(-1.2, 0.8, 5.5)
+metadata/start_basis = Quaternion(0, 0, 0, 1)
+metadata/scored = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Targets/TargetOne"]
+shape = SubResource("BoxShape3D_4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Targets/TargetOne"]
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_Target")
+
+[node name="ProblemLabel" type="Label3D" parent="Targets/TargetOne"]
+position = Vector3(0, 0, 0.32)
+rotation_degrees = Vector3(0, 0, -90)
+modulate = Color(1, 0.97, 0.95, 1)
+pixel_size = 0.0075
+outline_modulate = Color(0.28, 0.06, 0.06, 1)
+text = "problems"
+font_size = 40
+outline_size = 7
+horizontal_alignment = 1
+
+[node name="TargetTwo" type="RigidBody3D" parent="Targets"]
+position = Vector3(0, 0.8, 5.5)
+physics_material_override = SubResource("PhysicsMaterial_1")
+freeze = true
+metadata/start_position = Vector3(0, 0.8, 5.5)
+metadata/start_basis = Quaternion(0, 0, 0, 1)
+metadata/scored = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Targets/TargetTwo"]
+shape = SubResource("BoxShape3D_4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Targets/TargetTwo"]
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_TargetMint")
+
+[node name="ProblemLabel" type="Label3D" parent="Targets/TargetTwo"]
+position = Vector3(0, 0, 0.32)
+rotation_degrees = Vector3(0, 0, -90)
+modulate = Color(0.22, 0.18, 0.18, 1)
+pixel_size = 0.0075
+outline_modulate = Color(0.97, 0.97, 0.97, 1)
+text = "problems"
+font_size = 40
+outline_size = 7
+horizontal_alignment = 1
+
+[node name="TargetThree" type="RigidBody3D" parent="Targets"]
+position = Vector3(1.2, 0.8, 5.5)
+physics_material_override = SubResource("PhysicsMaterial_1")
+freeze = true
+metadata/start_position = Vector3(1.2, 0.8, 5.5)
+metadata/start_basis = Quaternion(0, 0, 0, 1)
+metadata/scored = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Targets/TargetThree"]
+shape = SubResource("BoxShape3D_4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Targets/TargetThree"]
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_TargetButter")
+
+[node name="ProblemLabel" type="Label3D" parent="Targets/TargetThree"]
+position = Vector3(0, 0, 0.32)
+rotation_degrees = Vector3(0, 0, -90)
+modulate = Color(0.28, 0.14, 0.04, 1)
+pixel_size = 0.0075
+outline_modulate = Color(1, 0.98, 0.92, 1)
+text = "problems"
+font_size = 40
+outline_size = 7
+horizontal_alignment = 1
+
+[node name="TargetFour" type="RigidBody3D" parent="Targets"]
+position = Vector3(-1.2, 2.4, 5.5)
+physics_material_override = SubResource("PhysicsMaterial_1")
+freeze = true
+metadata/start_position = Vector3(-1.2, 2.4, 5.5)
+metadata/start_basis = Quaternion(0, 0, 0, 1)
+metadata/scored = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Targets/TargetFour"]
+shape = SubResource("BoxShape3D_4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Targets/TargetFour"]
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_TargetLavender")
+
+[node name="ProblemLabel" type="Label3D" parent="Targets/TargetFour"]
+position = Vector3(0, 0, 0.32)
+rotation_degrees = Vector3(0, 0, -90)
+modulate = Color(0.2, 0.1, 0.28, 1)
+pixel_size = 0.0075
+outline_modulate = Color(1, 0.96, 1, 1)
+text = "problems"
+font_size = 40
+outline_size = 7
+horizontal_alignment = 1
+
+[node name="TargetFive" type="RigidBody3D" parent="Targets"]
+position = Vector3(0, 2.4, 5.5)
+physics_material_override = SubResource("PhysicsMaterial_1")
+freeze = true
+metadata/start_position = Vector3(0, 2.4, 5.5)
+metadata/start_basis = Quaternion(0, 0, 0, 1)
+metadata/scored = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Targets/TargetFive"]
+shape = SubResource("BoxShape3D_4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Targets/TargetFive"]
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_Target")
+
+[node name="ProblemLabel" type="Label3D" parent="Targets/TargetFive"]
+position = Vector3(0, 0, 0.32)
+rotation_degrees = Vector3(0, 0, -90)
+modulate = Color(1, 0.97, 0.95, 1)
+pixel_size = 0.0075
+outline_modulate = Color(0.28, 0.06, 0.06, 1)
+text = "problems"
+font_size = 40
+outline_size = 7
+horizontal_alignment = 1
+
+[node name="TargetSix" type="RigidBody3D" parent="Targets"]
+position = Vector3(1.2, 2.4, 5.5)
+physics_material_override = SubResource("PhysicsMaterial_1")
+freeze = true
+metadata/start_position = Vector3(1.2, 2.4, 5.5)
+metadata/start_basis = Quaternion(0, 0, 0, 1)
+metadata/scored = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Targets/TargetSix"]
+shape = SubResource("BoxShape3D_4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Targets/TargetSix"]
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_TargetMint")
+
+[node name="ProblemLabel" type="Label3D" parent="Targets/TargetSix"]
+position = Vector3(0, 0, 0.32)
+rotation_degrees = Vector3(0, 0, -90)
+modulate = Color(0.22, 0.18, 0.18, 1)
+pixel_size = 0.0075
+outline_modulate = Color(0.97, 0.97, 0.97, 1)
+text = "problems"
+font_size = 40
+outline_size = 7
+horizontal_alignment = 1
+
+[node name="Ball" type="RigidBody3D" parent="."]
+script = ExtResource("1_j7y8o")
+position = Vector3(0, 1.1, 6.8)
+physics_material_override = SubResource("PhysicsMaterial_1")
+contact_monitor = true
+max_contacts_reported = 4
+metadata/_edit_group_ = true
+IsGameController = true
+StartPosition = Vector3(0, 1.1, 6.8)
+PrimaryCameraPath = NodePath("../Camera3D")
+SecondaryCameraPath = NodePath("../SideCamera3D")
+FollowCameraPath = NodePath("../FollowCamera3D")
+ScoreZonePath = NodePath("../ScoreZone")
+TargetsRootPath = NodePath("../Targets")
+ScoreLabelPath = NodePath("../CanvasLayer/Hud/ScoreLabel")
+TimerLabelPath = NodePath("../CanvasLayer/Hud/TimerLabel")
+ComboLabelPath = NodePath("../CanvasLayer/Hud/ComboLabel")
+AimLabelPath = NodePath("../CanvasLayer/Hud/AimLabel")
+MessageLabelPath = NodePath("../CanvasLayer/Hud/MessageLabel")
+RoundTimerPath = NodePath("../RoundTimer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball"]
+shape = SubResource("SphereShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball"]
+mesh = SubResource("SphereMesh_1")
+material_override = SubResource("StandardMaterial3D_BallSilver")
+
+[node name="AimGuide" type="MeshInstance3D" parent="Ball"]
+position = Vector3(0, 0.12, -3.45)
+scale = Vector3(0.08, 0.08, 5.5)
+mesh = SubResource("BoxMesh_AimGuide")
+material_override = SubResource("StandardMaterial3D_AimGuide")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Hud" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Instructions" type="Label" parent="CanvasLayer/Hud"]
+offset_left = 18.0
+offset_top = 16.0
+offset_right = 690.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "Easter Ball Challenge\nWin by knocking over all targets\nQ / E: move ball left or right\nA / D: aim left or right\nW / S: raise or lower shot power\nSpace or Enter: start round or fire shot\nC: switch fixed cameras\nF: toggle follow camera\nT: restart round"
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/Hud"]
+offset_left = 18.0
+offset_top = 126.0
+offset_right = 240.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "Score: 0"
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer/Hud"]
+offset_left = 18.0
+offset_top = 154.0
+offset_right = 240.0
+offset_bottom = 182.0
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "Time: 30"
+
+[node name="ComboLabel" type="Label" parent="CanvasLayer/Hud"]
+offset_left = 18.0
+offset_top = 182.0
+offset_right = 240.0
+offset_bottom = 210.0
+theme_override_colors/font_color = Color(1, 0.82, 0.62, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "Combo: x1"
+
+[node name="AimLabel" type="Label" parent="CanvasLayer/Hud"]
+offset_left = 18.0
+offset_top = 210.0
+offset_right = 420.0
+offset_bottom = 238.0
+theme_override_colors/font_color = Color(0.9, 0.92, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "Aim: 00°  Power: 12.0  Ready"
+
+[node name="MessageLabel" type="Label" parent="CanvasLayer/Hud"]
+offset_left = 18.0
+offset_top = 244.0
+offset_right = 700.0
+offset_bottom = 284.0
+theme_override_colors/font_color = Color(0.84, 0.96, 0.92, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "Knock over all targets before time runs out."
+
+[node name="TitleOverlay" type="Control" parent="CanvasLayer"]
+visible = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="TextureRect" parent="CanvasLayer/TitleOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_Backdrop")
+expand_mode = 1
+stretch_mode = 6
+modulate = Color(1, 1, 1, 0.55)
+
+[node name="Panel" type="Panel" parent="CanvasLayer/TitleOverlay"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -150.0
+offset_right = 280.0
+offset_bottom = 150.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_TitlePanel")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/TitleOverlay/Panel"]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 528.0
+offset_bottom = 272.0
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/TitleOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.83, 1)
+theme_override_font_sizes/font_size = 34
+text = "Easter Morning Knockdown"
+horizontal_alignment = 1
+
+[node name="BodyLabel" type="Label" parent="CanvasLayer/TitleOverlay/Panel/VBox"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Use the silver ball to knock over every target before time runs out.\nMove with Q and E, aim with A and D, set power with W and S, and fire with Space or Enter."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AccentLabel" type="Label" parent="CanvasLayer/TitleOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.83, 0.53, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pastel stacks, fast rebounds, and one quick Easter challenge."
+horizontal_alignment = 1
